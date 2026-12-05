@@ -12,9 +12,10 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="CoreUI for React - Open Source Bootstrap Admin Template">
-    <meta name="author" content="Łukasz Holeczek">
+    <meta name="author" content="Archana Yadav | VYLINO">
     <meta name="keyword" content="Bootstrap,Admin,Template,Open,Source,CSS,SCSS,HTML,RWD,Dashboard,React">
-    <title>CoreUI Free React.js Admin Template</title>
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <title>VYLINO Admin Demo | CoreUI</title>
     <link rel="manifest" href="/manifest.json">
     <link rel="shortcut icon" href="/favicon.ico">
   </head>
@@ -23,6 +24,14 @@
       You need to enable JavaScript to run this app
     </noscript>
     <div id="root"></div>
+    <div role="note" style="position:fixed;z-index:2147483647;left:12px;right:12px;bottom:12px;padding:10px 15px;background:#1b1b1b;color:white;font:600 14px/1.4 Arial,sans-serif;text-align:center;box-shadow:0 4px 18px #0005">VYLINO admin UI demo · Public sample data only · No real account or transactions · <a href="https://vylino.com/" style="color:white;text-decoration:underline">Visit VYLINO</a></div>
+    <script>
+      document.addEventListener('submit', function (event) {
+        if (location.hash.startsWith('#/authentication/login')) return;
+        event.preventDefault(); event.stopImmediatePropagation();
+        alert('Design demo only. This form does not submit or save information.');
+      }, true);
+    </script>
     <script type="module" src="/src/index.jsx"></script>
     <!-- built files will be auto injected -->
   </body>
