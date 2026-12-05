@@ -22,6 +22,16 @@ import { logo } from 'src/assets/brand/logo'
 import { eye } from 'src/assets/icons/eye'
 
 const Login = () => {
+  const onDemoLogin = (event) => {
+    event.preventDefault()
+    const values = new FormData(event.currentTarget)
+    if (values.get('email') === 'demo@admin.com' && values.get('password') === 'Admin@1234') {
+      window.location.hash = '/dashboard'
+    } else {
+      window.alert('Use the public sample values shown here. No account is created.')
+    }
+  }
+
   return (
     <div className="bg-body-tertiary min-vh-100 d-flex flex-row align-items-center">
       <CContainer>
@@ -33,12 +43,18 @@ const Login = () => {
               </div>
               <CCard className="p-4">
                 <CCardBody className="d-flex flex-column gap-4">
-                  <h2 className="h5 text-center mb-0">Login to your account</h2>
-                  <CForm className="row gy-3">
+                  <h2 className="h5 text-center mb-0">Admin UI preview</h2>
+                  <p role="note" className="small text-center mb-0">
+                    Public demo values: <strong>demo@admin.com</strong> / <strong>Admin@1234</strong>.
+                    Do not enter personal credentials. No account or backend is connected.
+                  </p>
+                  <CForm className="row gy-3" onSubmit={onDemoLogin}>
                     <CCol xs={12}>
                       <CFormLabel htmlFor="email">Email address</CFormLabel>
                       <CFormInput
                         id="email"
+                        name="email"
+                        defaultValue="demo@admin.com"
                         type="email"
                         placeholder="your@email.com"
                         autoComplete="email"
@@ -52,6 +68,8 @@ const Login = () => {
                       <CInputGroup>
                         <CFormInput
                           id="password"
+                          name="password"
+                          defaultValue="Admin@1234"
                           type="password"
                           placeholder="Your password"
                           autoComplete="current-password"
